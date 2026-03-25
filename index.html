@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>God of War - Site Completo</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&amp;family=Oswald:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* Base Reset & Fonts */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0d0d0d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            color: #e0e0e0;
+        }
+
+        /* Slide Container acting as the "Browser Window" */
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            background-color: #050505;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        }
+
+        /* Scrollable Area */
+        .site-scroll-wrapper {
+            flex: 1;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            position: relative;
+        }
+
+        /* Custom Scrollbar */
+        .site-scroll-wrapper::-webkit-scrollbar {
+            width: 8px;
+        }
+        .site-scroll-wrapper::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+        .site-scroll-wrapper::-webkit-scrollbar-thumb {
+            background-color: #C5A059;
+            border-radius: 4px;
+        }
+
+        /* Colors & Variables */
+        :root {
+            --gold: #C5A059;
+            --red: #8B0000;
+            --dark: #0d0d0d;
+            --dark-overlay: rgba(0,0,0,0.85);
+        }
+
+        /* Typography Utilities */
+        .font-oswald { font-family: 'Oswald', sans-serif; }
+        .text-gold { color: #C5A059; }
+        .text-red { color: #8B0000; }
+        .text-shadow { text-shadow: 2px 2px 4px rgba(0,0,0,0.9); }
+
+        /* Navigation */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(13, 13, 13, 0.95);
+            border-bottom: 2px solid rgba(197, 160, 89, 0.3);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-logo img {
+            height: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.1em;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #C5A059;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #8B0000;
+            transition: width 0.3s;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Sections */
+        section {
+            position: relative;
+            width: 100%;
+            padding: 80px 60px;
+            overflow: hidden;
+        }
+
+        /* HERO SECTION */
+        #hero {
+            height: 640px; /* Full visual height minus nav approx */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("https://page.gensparksite.com/slides_images/9bda499c7a1c45eb97e50494f1d7c2d9.webp");
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .hero-logo-img {
+            width: 200px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.8));
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            text-transform: uppercase;
+            line-height: 1;
+            margin: 0;
+            letter-spacing: 0.1em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-top: 15px;
+            letter-spacing: 0.3em;
+            color: #C5A059;
+            text-transform: uppercase;
+        }
+
+        .btn-cta {
+            margin-top: 40px;
+            padding: 12px 30px;
+            background-color: #8B0000;
+            color: white;
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            text-decoration: none;
+            border: 1px solid #ff4444;
+            transition: all 0.3s;
+        }
+
+        .btn-cta:hover {
+            background-color: #660000;
+            transform: scale(1.05);
+        }
+
+        /* TIMELINE SECTION */
+        #timeline {
+            background-color: #111;
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+            border-left: 5px solid #C5A059;
+            padding-left: 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-transform: uppercase;
+            color: #fff;
+            margin: 0;
+        }
+
+        .timeline-wrapper {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .timeline-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #444;
+            transform: translateY(-50%);
+            z-index: 0;
+        }
+
+        .timeline-point {
+            position: relative;
+            z-index: 1;
+            width: 23%;
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-top: 4px solid #8B0000;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .timeline-point:hover {
+            transform: translateY(-10px);
+            background-color: #222;
+        }
+
+        .tp-year {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            color: #444;
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: 700;
+        }
+
+        .tp-title {
+            font-family: 'Oswald', sans-serif;
+            color: #C5A059;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .tp-desc {
+            font-size: 0.8rem;
+            color: #ccc;
+            line-height: 1.4;
+        }
+
+        /* CHARACTERS SECTION */
+        #characters {
+            display: flex;
+            padding: 0;
+            height: 600px;
+        }
+
+        .char-panel {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 60px;
+            overflow: hidden;
+            transition: flex 0.5s;
+        }
+
+        .char-panel:hover {
+            flex: 1.2;
+        }
+
+        .char-bg {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+        
+        .char-panel:hover .char-bg {
+            transform: scale(1.05);
+        }
+
+        .char-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5); /* No gradient */
+            z-index: 1;
+        }
+
+        .char-info {
+            position: relative;
+            z-index: 10;
+            background-color: rgba(0,0,0,0.7);
+            padding: 30px;
+            border-left: 4px solid #fff;
+            backdrop-filter: blur(5px);
+        }
+
+        /* GAMEPLAY SECTION */
+        #gameplay {
+            background-color: #0f0f0f;
+        }
+
+        .game-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .game-card {
+            background-color: #1a1a1a;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: border-color 0.3s;
+        }
+
+        .game-card:hover {
+            border-color: #C5A059;
+        }
+
+        .game-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #8B0000;
+        }
+
+        /* LEGACY SECTION */
+        #legacy {
+            background-color: #050505;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 60px;
+        }
+
+        .stat-row {
+            display: flex;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-num {
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            color: #C5A059;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .stat-label {
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-top: 10px;
+            color: #888;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #000;
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid #333;
+        }
+
+        .footer-logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.2em;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .footer-copy {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        /* Runes Decoration */
+        .rune-decor {
+            position: absolute;
+            font-family: monospace;
+            opacity: 0.05;
+            font-size: 15rem;
+            pointer-events: none;
+            z-index: 0;
+            color: #fff;
+        }
+
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Scrollable Wrapper -->
+<div class="site-scroll-wrapper">
+<!-- Navigation -->
+<nav class="navbar">
+<div class="nav-logo">
+<img alt="GOW Logo" src="https://page.gensparksite.com/slides_images/4085a58f2d3abe623c56624d6ccb5cc6.webp"/>
+</div>
+<div class="nav-links">
+<a class="nav-link" href="#hero">Início</a>
+<a class="nav-link" href="#timeline">Jornada</a>
+<a class="nav-link" href="#characters">Personagens</a>
+<a class="nav-link" href="#gameplay">Jogabilidade</a>
+<a class="nav-link" href="#legacy">Legado</a>
+</div>
+</nav>
+<!-- Hero Section -->
+<section id="hero">
+<div class="hero-bg"></div>
+<div class="hero-overlay"></div>
+<div class="hero-content">
+<img alt="Omega" class="hero-logo-img" src="https://page.gensparksite.com/slides_images/4085a58f2d3abe623c56624d6ccb5cc6.webp"/>
+<h1 class="hero-title font-oswald text-shadow">God of War</h1>
+<p class="hero-subtitle font-oswald">A Saga dos Nove Reinos</p>
+<a class="btn-cta" href="#timeline">Iniciar Aventura</a>
+</div>
+<div class="rune-decor" style="bottom: 10px; right: 10px;">ᛟ</div>
+</section>
+<!-- Timeline Section -->
+<section id="timeline">
+<div class="section-header">
+<h2 class="section-title font-oswald">A Jornada</h2>
+<p class="text-gold uppercase tracking-widest text-sm">Evolução de um Deus (2005 - 2022)</p>
+</div>
+<div class="timeline-wrapper">
+<!-- 2005 -->
+<div class="timeline-point">
+<span class="tp-year">2005</span>
+<h3 class="tp-title">Era Grega</h3>
+<p class="tp-desc">O início da vingança contra o Olimpo. Hack and Slash brutal que definiu uma geração.</p>
+</div>
+<!-- 2010 -->
+<div class="timeline-point" style="border-top-color: #C5A059;">
+<span class="tp-year">2010</span>
+<h3 class="tp-title">Caos Total</h3>
+<p class="tp-desc">O fim de Zeus e a destruição do mundo grego em God of War III.</p>
+</div>
+<!-- 2018 -->
+<div class="timeline-point" style="border-top-color: #2c5282;">
+<span class="tp-year">2018</span>
+<h3 class="tp-title">Novo Começo</h3>
+<p class="tp-desc">Midgard, paternidade e uma nova câmera. O renascimento da franquia.</p>
+</div>
+<!-- 2022 -->
+<div class="timeline-point" style="border-top-color: #fff;">
+<span class="tp-year">2022</span>
+<h3 class="tp-title">Ragnarök</h3>
+<p class="tp-desc">A conclusão épica da saga nórdica e o destino de Kratos e Atreus.</p>
+</div>
+</div>
+<div class="rune-decor" style="top: 20px; left: 20px;">ᚱ</div>
+</section>
+<!-- Characters Section -->
+<section id="characters">
+<!-- Kratos Panel -->
+<div class="char-panel">
+<div class="char-bg" style="background-image: url('https://page.gensparksite.com/slides_images/9bda499c7a1c45eb97e50494f1d7c2d9.webp'); background-position: left center;"></div>
+<div class="char-overlay"></div>
+<div class="char-info" style="border-left-color: #8B0000;">
+<h2 class="font-oswald text-4xl uppercase mb-2">Kratos</h2>
+<p class="text-sm">O Fantasma de Esparta busca redenção e tenta ser o pai que seu filho precisa.</p>
+</div>
+</div>
+<!-- Atreus Panel -->
+<div class="char-panel">
+<div class="char-bg" style="background-image: url('https://page.gensparksite.com/slides_images/c0cc20f6b4906c79966f9b695c60ee90.webp'); background-position: center top;"></div>
+<div class="char-overlay"></div>
+<div class="char-info" style="border-left-color: #C5A059;">
+<h2 class="font-oswald text-4xl uppercase mb-2">Atreus</h2>
+<p class="text-sm">Loki. Meio gigante, meio deus. Ele busca entender seu lugar na profecia.</p>
+</div>
+</div>
+</section>
+<!-- Gameplay Section -->
+<section id="gameplay">
+<div class="section-header" style="text-align: center; border: none; padding: 0; margin-bottom: 60px;">
+<h2 class="section-title font-oswald">Jogabilidade</h2>
+<p class="text-gold uppercase tracking-widest text-sm">Combate Visceral &amp; Estratégico</p>
+</div>
+<div class="game-grid">
+<div class="game-card">
+<i class="fas fa-snowflake game-icon" style="color: #63b3ed;"></i>
+<h3 class="font-oswald text-xl mb-2">Leviatã</h3>
+<p class="text-xs text-gray-400">O machado mágico que retorna à mão. Dano de gelo brutal.</p>
+</div>
+<div class="game-card">
+<i class="fas fa-fire game-icon" style="color: #fc8181;"></i>
+<h3 class="font-oswald text-xl mb-2">Lâminas</h3>
+<p class="text-xs text-gray-400">As correntes do passado. Controle de multidão com fogo.</p>
+</div>
+<div class="game-card">
+<i class="fas fa-shield-alt game-icon" style="color: #C5A059;"></i>
+<h3 class="font-oswald text-xl mb-2">Defesa</h3>
+<p class="text-xs text-gray-400">Escudo Guardião para aparar e contra-atacar no momento certo.</p>
+</div>
+<div class="game-card">
+<i class="fas fa-fist-raised game-icon" style="color: #8B0000;"></i>
+<h3 class="font-oswald text-xl mb-2">Fúria</h3>
+<p class="text-xs text-gray-400">Libere a raiva espartana para destruir qualquer oponente.</p>
+</div>
+</div>
+</section>
+<!-- Legacy Section -->
+<section id="legacy">
+<div class="rune-decor" style="top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 0.03;">Ω</div>
+<h2 class="font-oswald text-5xl uppercase text-shadow mb-4">Um Legado Eterno</h2>
+<p class="text-xl italic text-gray-400 max-w-2xl">"A morte pode me ter quando ela me merecer."</p>
+<div class="stat-row">
+<div class="stat-item">
+<span class="stat-num">2018</span>
+<span class="stat-label">Game of the Year</span>
+</div>
+<div class="stat-item">
+<span class="stat-num">60M+</span>
+<span class="stat-label">Cópias Vendidas</span>
+</div>
+<div class="stat-item">
+<span class="stat-num">94</span>
+<span class="stat-label">Metacritic</span>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer>
+<div class="footer-logo">SANTA MONICA STUDIO</div>
+<p class="footer-copy">© 2026 Sony Interactive Entertainment. God of War é uma marca registrada.</p>
+</footer>
+</div>
+</div>
+</body>
+</html>
